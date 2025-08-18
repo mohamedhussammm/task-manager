@@ -1,21 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>View Task</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100 text-gray-900">
+@extends('layouts.app')
 
-    <div class="container mx-auto p-6">
-        <a href="{{ route('tasks.index') }}" class="text-blue-500 underline">⬅ Back to Tasks</a>
+@section('content')
+<div class="card shadow p-4">
+    <h2 class="mb-4">Task Details</h2>
 
-        <div class="bg-white p-6 rounded shadow mt-4">
-            <h1 class="text-2xl font-bold mb-2">{{ $task->title }}</h1>
-            <p>Status: <span class="font-semibold">{{ ucfirst($task->status) }}</span></p>
-            <p class="text-sm text-gray-500 mt-2">Created: {{ $task->created_at->diffForHumans() }}</p>
-        </div>
-    </div>
+    <p><strong>ID:</strong> {{ $task->id }}</p>
+    <p><strong>Title:</strong> {{ $task->title }}</p>
+    <p><strong>Status:</strong> 
+        <span class="badge 
+            @if($task->status=='pending') bg-warning
+            @elseif($task->status=='in-progress') bg-info
+            @else bg-success @endif">
+            {{ ucfirst($task->status) }}
+        </span>
+    </p>
+    <p><strong>Created At:</strong> {{ $task->created_at->format('d M Y, h:i A') }}</p>
 
-</body>
-</html>
+    <a href="{{ route('tasks.index') }}" class="btn btn-secondary">Back</a>
+</div>
+@endsection

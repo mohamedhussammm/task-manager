@@ -1,10 +1,11 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TaskController;
+use Illuminate\Support\Facades\Route;
 
-// ✅ Make the home page show the task list (with form inside it)
-Route::get('/', [TaskController::class, 'index'])->name('tasks.index');
+// Default home redirects to Create Task page
+Route::get('/', [TaskController::class, 'create'])->name('tasks.create');
 
-// ✅ Resource routes (CRUD)
-Route::resource('tasks', TaskController::class)->except(['index']);
+// Resource routes (index, store, edit, update, delete, show)
+Route::resource('tasks', TaskController::class);
+
